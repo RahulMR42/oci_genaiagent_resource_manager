@@ -25,7 +25,7 @@ class Agents():
                 region = os.getenv("OCI_REGION",default="us-chicago-1")
 
             generative_ai_agent_client = oci.generative_ai_agent.GenerativeAiAgentClient(config=oci_config,
-                                                                                         region=region,)
+                                                                                         service_endpoint=f"https://agent.generativeai.{region}.oci.oraclecloud.com")
             return generative_ai_agent_client
         except Exception as error:
             self.logger.error(f"Error during agent controller init {error}")
