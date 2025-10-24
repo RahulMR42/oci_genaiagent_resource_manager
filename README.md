@@ -80,6 +80,18 @@ python agent.py -a clean_up -c <Compartment OCID> -id <Agent OCID>
 
 ![](images/cleanup.png)
 
+### Delete all agents at once with in a compartment (❗Disruptive)
+
+Exercise with extreme caution as this will cleanup all the agents with in the region for a compartment id given. Its not part of the script ,we use a for loop over the list and execute cleanup
+
+```
+for i in `python agent.py -a list_agents -c <OCI Compartment > -o short |grep -i active|awk -F ',' '{print $1}'`
+do
+echo $i
+python agent.py -a clean_up -c <Compartment OCID> -id $i
+done
+```
+
 ## Optional 
 ### Status indicator 
 - The script provides various status indicator accordingly (Green - OK , Blue - No action , Red - failures )
